@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 2560" width="100%" height="100%">
+  <!-- Base Cream Layer -->
+  <rect width="1440" height="2560" fill="#FDFBF7" />
+  
+  <!-- Pastel Pink Top Accent (Fluid Wave Header) -->
+  <path d="M0 0h1440v450c-120 40-280 60-480 20-300-60-420-180-720-100C110 400 50 360 0 320V0z" fill="#FFD3DC" opacity="0.85" />
+  
+  <!-- Subtle Soft Cream Shape for Depth -->
+  <path d="M1440 2560H0v-600c180-50 340-20 520 40 220 70 410 10 640-80 140-50 210-20 280 10v630z" fill="#F4EFE6" opacity="0.6" />
+
+  <!-- Smooth Minimalist Black Cow Spots (Bottom Clusters) -->
+  <g fill="#2B2621" opacity="0.9">
+    <!-- Spot 1 -->
+    <path d="M-50 2200c80-20 180 10 210 90s20 160-40 210-140 10-190-60-60-120 20-240z" />
+    <!-- Spot 2 -->
+    <path d="M1200 2400c100-10 190 40 220 120s-30 180-110 190-160-50-180-130 10-170 70-180z" />
+    <!-- Spot 3 -->
+    <path d="M450 2480c60 0 110 30 130 80s-10 110-70 120-110-30-120-80 10-110 60-120z" />
+  </g>
+
+  <!-- Cute White Accent Spots (Top Floating Layer) -->
+  <g fill="#FFFFFF" opacity="0.75">
+    <!-- Spot 4 -->
+    <path d="M1300 150c50-10 90 20 100 60s-20 80-60 90-80-20-90-60 10-80 50-90z" />
+    <!-- Spot 5 -->
+    <path d="M150 80c40 5 70 40 65 80s-40 70-80 65-70-40-65-80 40-70 80-65z" />
+  </g>
+</svg>

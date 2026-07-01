@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "StyleVault_Note",
-    "slug": "StyleVault_Note",
+    "name": "moomood.DigiNote",
+    "slug": "moomooddiginote",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/logo.png",
@@ -9,7 +9,11 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.moomood.diginote",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +23,8 @@
         "monochromeImage": "./assets/images/logo.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.moomood.diginote"
     },
     "web": {
       "output": "static",
@@ -39,11 +44,25 @@
           }
         }
       ],
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-sqlite"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "4a82b94a-d7fa-4936-a023-eb51a0ea7af0"
+      }
+    },
+    "owner": "jemajemas-organization",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/4a82b94a-d7fa-4936-a023-eb51a0ea7af0"
     }
   }
 }

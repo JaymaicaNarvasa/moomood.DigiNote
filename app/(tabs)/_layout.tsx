@@ -1,7 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Dimensions, StyleSheet, View } from 'react-native';
+
+const { width } = Dimensions.get('window');
 
 export default function TabLayout() {
   return (
@@ -9,50 +11,59 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         tabBarShowLabel: false, 
-        tabBarActiveTintColor: '#e9787c', 
-        tabBarInactiveTintColor: '#2B2A27', 
+        tabBarActiveTintColor: '#FFD3DC',   // Pink ang color sa icon kung gi-click (Active)
+        tabBarInactiveTintColor: '#FFFFFF', // White ang color sa icon kung wala gi-click (Inactive)
+        
+        // KANI: Gi-transparent ang tibuok bar aron mag-bulag jud ang tulo ka mga buttons!
         tabBarStyle: {
-          backgroundColor: '#FFFFFF', 
-          borderTopWidth: 1,
-          borderTopColor: '#EBE5DA', 
-          height: 65,
-          paddingBottom: 5, 
-          paddingTop: 5,  
-          elevation: 8, 
-          shadowColor: '#7A6F62',
-          shadowOpacity: 0.1,
-          shadowRadius: 10,
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          height: 70,
+          backgroundColor: 'transparent', // Gi-transparent aron makita ang cow background sa tunga
+          borderTopWidth: 0,
+          elevation: 0,               // Tangtangon ang anino sa tibuok bar
+          flexDirection: 'row',
+          justifyContent: 'center',
         },
+        // Gi-sentro nato ang mga tabs para hapsay ang spaces
+        tabBarItemStyle: {
+          justifyContent: 'center',
+          alignItems: 'center',
+        }
       }}> 
 
+      {/* 1. HOME BUTTON */}
       <Tabs.Screen
         name="index"
         options={{
           tabBarIcon: ({ color, focused }) => (
-            <View style={[styles.iconContainer, focused && styles.activeContainer]}>
-              <Ionicons size={24} name={focused ? "home" : "home-outline"} color={color} />
+            <View style={[styles.iconButton, focused && styles.activeIconButton]}>
+              <Ionicons size={20} name={focused ? "home" : "home-outline"} color={color} />
             </View>
           ),
         }}
       />
 
+      {/* 2. NOTES BUTTON */}
       <Tabs.Screen
         name="NoteScreen"
         options={{
           tabBarIcon: ({ color, focused }) => (
-            <View style={[styles.iconContainer, focused && styles.activeContainer]}>
-              <Ionicons size={24} name={focused ? "document-text" : "document-text-outline"} color={color} />
+            <View style={[styles.iconButton, focused && styles.activeIconButton]}>
+              <Ionicons size={20} name={focused ? "document-text" : "document-text-outline"} color={color} />
             </View>
           ),
         }}
       />
 
+      {/* 3. DRAW/PROFILE BUTTON */}
       <Tabs.Screen
         name="DrawScreen"
         options={{
           tabBarIcon: ({ color, focused }) => (
-            <View style={[styles.iconContainer, focused && styles.activeContainer]}>
-              <Ionicons size={24} name={focused ? "pencil" : "pencil-outline"} color={color} />
+            <View style={[styles.iconButton, focused && styles.activeIconButton]}>
+              <Ionicons size={20} name={focused ? "pencil" : "pencil-outline"} color={color} />
             </View>
           ),
         }}
@@ -62,15 +73,26 @@ export default function TabLayout() {
 }
 
 const styles = StyleSheet.create({
-  iconContainer: {
-    padding: 8,
-    borderRadius: 20, 
+  
+  iconButton: {
+    backgroundColor: '#2B2621', // Dark grey/black background para sa square parehas sa picture
+    width: 50,                  // Gidakoan nato para nindot tan-awon
+    height: 50,                 // Gidakoan nato para square jud siya
+    borderRadius: 20,           // Rounded corners matod sa image_240968.png
     alignItems: 'center',
     justifyContent: 'center',
-    width: 45,        
-    height: 45,       
+    // Anino para sa matag button aron molutaw jud sila
+    elevation: 6,
+    shadowColor: '#000',
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 3 },
   },
-  activeContainer: {
-    backgroundColor: '#F4EFE6', 
+  
+  // Kung unsa ang mahitabo kung mao kini ang gi-click nga tab
+  activeIconButton: {
+    backgroundColor: '#000000', // Modom lalo ang black border base screen overlay
+    borderWidth: 1.5,
+    borderColor: '#FFD3DC',     // Naay cute pink glowing border line!
   },
 });

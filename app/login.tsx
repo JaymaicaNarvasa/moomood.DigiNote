@@ -1,11 +1,8 @@
 import * as WebBrowser from "expo-web-browser";
-import { FacebookAuthProvider, signInWithCredential } from "firebase/auth";
 import { ArrowRight, Lock, Mail, Sparkles } from "lucide-react-native";
 import React, { useState } from "react";
 import {
-  ActivityIndicator,
   Alert,
-  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -83,34 +80,42 @@ export default function LoginScreen() {
         }
       };
 
-      const handleFacebookLogin = async () => {
-        setLoading(true);
-        const FACEBOOK_APP_ID = "";
-        const redirectUrl = "https://diginote-ce4e1.firebaseapp.com/__/auth/handler";
-        const authUrl = `https://www.facebook.com/v18.0/dialog/oauth?client_id=${FACEBOOK_APP_ID}&redirect_uri=${encodeURIComponent(redirectUrl)}&response_type=token&scope=public_profile,email`;
-        try {
-          const result = await WebBrowser.openAuthSessionAsync(authUrl, redirectUrl);
-    
-          if (result.type === "success" && result.url) {
-            const rawUrl = result.url;
-            const regex = /access_token=([^&]+)/;
-            const matches = rawUrl.match(regex);
-    
-            if (matches && matches[1]) {
-              const accessToken = matches[1];
-              const credential = FacebookAuthProvider.credential(accessToken);
+      // const handleFacebookLogin = async () => {
+      //   setLoading(true);
+        
+      //   const FACEBOOK_APP_ID = "1329183535324223";
+        
+      //   const redirectUrl = "https://auth.expo.io/@anonymous/StyleVault_Note";
+        
+      //   const authUrl = `https://www.facebook.com/v18.0/dialog/oauth?client_id=${FACEBOOK_APP_ID}&redirect_uri=${encodeURIComponent(redirectUrl)}&response_type=token&scope=public_profile`;
+      
+      //   console.log("TESTING AUTH URL:", authUrl);
+      
+      //   try {
+      //     const result = await WebBrowser.openAuthSessionAsync(authUrl, redirectUrl);
+      
+      //     if (result.type === "success" && result.url) {
+      //       const rawUrl = result.url;
+      //       const regex = /[#?&]access_token=([^&]+)/;
+      //       const matches = rawUrl.match(regex);
+      
+      //       if (matches && matches[1]) {
+      //         const accessToken = matches[1];
+      //         const credential = FacebookAuthProvider.credential(accessToken);
+      //         await signInWithCredential(auth, credential);
               
-              await signInWithCredential(auth, credential);
-              Alert.alert("Welcome!", "Logged in successfully with Facebook! Finally");
-            } else {
-              Alert.alert("Sipyat", "Dili makuha ang token gikan sa Facebook page.");
-            }
-          }
-        } catch (error) {
-          Alert.alert("Error", "Naay nahitabong sayop sa pag-authenticate.");
-        } finally {
-          setLoading(false);
-        }};
+      //         Alert.alert("Welcome!", "Logged in successfully with Facebook! Nahuman ra gyud tawn!");
+      //       } else {
+      //         Alert.alert("Sipyat", "Wala makuha ang token gikan sa Facebook redirect fragment.");
+      //       }
+      //     }
+      //   } catch (error: any) {
+      //     console.error("Facebook Web Auth Error: ", error);
+      //     Alert.alert("Error", `Naay sayop sa authentication: ${error.message}`);
+      //   } finally {
+      //     setLoading(false);
+      //   }
+      // };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -173,27 +178,6 @@ export default function LoginScreen() {
               </>
             )}
 
-              <View style={styles.dividerContainer}>
-                <View style={styles.dividerRow}>
-                  <View style={styles.line} />
-                  <Text style={styles.dividerText}>or continue with</Text>
-                  <View style={styles.line} />
-                </View>
-
-                <Pressable 
-                  disabled={loading} 
-                  style={[loading && styles.disabledButton]} 
-                  onPress={handleFacebookLogin}
-                >
-                  {loading ? (
-                    <ActivityIndicator color="#2B2A27" />
-                  ) : (
-                    
-                    <Image source={require("@/components/icon-facebook.png")} style = {styles.facebookButton}/>
-                  )}
-                </Pressable>
-              </View>
-
             <Pressable 
               style={[styles.primaryButton, loading && styles.disabledButton]} 
               onPress={handleAuthAction}
@@ -217,7 +201,7 @@ export default function LoginScreen() {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </SafeAreaView> 
   );
 }
 
